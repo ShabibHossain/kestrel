@@ -120,7 +120,8 @@ foreach(KESTREL_ICON_SIZE 16 24 32 48 64 128 256 512)
             RENAME kestrel.png)
 endforeach()
 
-install(FILES README.md DEVELOPMENT.md LICENSE
+install(FILES README.md INSTALL.md DEVELOPMENT.md CHANGELOG.md
+              CONTRIBUTING.md LICENSE
         DESTINATION ${CMAKE_INSTALL_DOCDIR})
 install(FILES docs/ARCHITECTURE.md docs/DESIGN-SYSTEM.md
               docs/GECKO-RESEARCH.md docs/PLUGIN-API.md
