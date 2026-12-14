@@ -112,6 +112,20 @@ install(TARGETS kestrel RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 # installed alongside it.
 install(FILES packaging/kestrel.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+
+# GLib rejects a desktop entry whose Exec is not on PATH, which is common for
+# per-user installs. Rewrite Exec to the absolute installed path at install
+# time so the launcher works for any prefix ($HOME/.local, /usr/local, ...).
+install(CODE "
+    set(_kestrel_desktop \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}/applications/kestrel.desktop\")
+    if(EXISTS \"\${_kestrel_desktop}\")
+        file(READ \"\${_kestrel_desktop}\" _kestrel_desktop_text)
+        string(REPLACE \"Exec=kestrel\"
+               \"Exec=\${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_BINDIR}/kestrel\"
+               _kestrel_desktop_text \"\${_kestrel_desktop_text}\")
+        file(WRITE \"\${_kestrel_desktop}\" \"\${_kestrel_desktop_text}\")
+    endif()
+")
 install(FILES assets/icons/kestrel.svg
         DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 foreach(KESTREL_ICON_SIZE 16 24 32 48 64 128 256 512)
