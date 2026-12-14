@@ -28,6 +28,10 @@ kestrel_add_test(tst_settings
     unit/tst_settings.cpp
 )
 
+kestrel_add_test(tst_search
+    unit/tst_search.cpp
+)
+
 kestrel_add_test(tst_customization
     unit/tst_customization.cpp
 )

@@ -3,6 +3,39 @@
 All notable changes to Kestrel are recorded here. The project uses semantic
 versioning once its API is public; until then, minor versions mark milestones.
 
+## [Unreleased]
+
+### Added
+
+- Switchable search engines. DuckDuckGo, Startpage, Wikipedia, Google and Bing
+  ship as read-only defaults; the active engine persists per profile and is
+  used by the address bar and start page.
+- Per-profile custom search engines. Add or remove engines in
+  Settings → Browsing; entries are validated (http/https, required `{query}`
+  or `%s`, safe id) and stored in `<profile>/search-providers.json`.
+- Address-bar provider chip and picker, including a shortcut to search-engine
+  management.
+- Motion controls: master switch, reduce motion, 0.5–2.0 speed slider, and
+  independent toggles for tabs, panels, menus, and hover feedback, with a live
+  preview.
+- Custom accent colour picker in Settings → Appearance.
+
+### Changed
+
+- The motion engine now reports per-category state (`tabAnimations`,
+  `panelAnimations`, `menuAnimations`, `hoverAnimations`) and zeroes only the
+  durations belonging to a disabled category.
+- Hover and focus colour transitions use the dedicated `hover` duration;
+  loading spinners and tab animations respect the global switch.
+- Settings pages can be opened directly (`BrowserController.openSettingsPage`).
+
+### Fixed
+
+- Settings rows now place their controls with a row layout instead of manual
+  anchors, so toggles and other fixed-size controls are no longer pushed
+  outside the clipped panel.
+- Layout cards fit the settings content width without horizontal clipping.
+
 ## [0.1.0] — 2026-12-14 — "Fledgling"
 
 First functional milestone: a working Qt Quick browser shell with real

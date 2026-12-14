@@ -297,6 +297,14 @@ ApplicationWindow {
         }
     }
 
+    Connections {
+        target: Search
+
+        function onErrorOccurred(message) {
+            Controller.showToast(message);
+        }
+    }
+
     Shortcut {
         sequence: "Ctrl+T"
         onActivated: Controller.newTab()

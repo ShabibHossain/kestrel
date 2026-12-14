@@ -37,7 +37,12 @@ Current milestone: **0.1.0 "Fledgling" — first functional slice, verified and 
       yet been exercised end to end.
 - [x] Session save/restore. Verified: quit with Ctrl+Q, restart with the same
       data directory, previous tab and URL restored and loaded.
-- [x] Search provider configuration (defaults from JSON).
+- [x] Switchable search engines. Bundled DuckDuckGo, Startpage, Wikipedia,
+      Google and Bing come from `data/defaults/search-providers.json`; the
+      active engine is persisted per profile and drives both address-bar
+      search and the start page. The toolbar chip opens a provider picker and
+      each profile can add or remove custom engines, stored in
+      `<profile>/search-providers.json` and validated before use.
 - [x] Custom start page (QML, not a web page), with recent history.
 - [x] Keyboard shortcuts (Ctrl+L, Ctrl+T, Ctrl+W, Ctrl+R/F5, Ctrl+D,
       Ctrl+Shift+B, Ctrl+, Ctrl+Q, Alt+Left/Right, Ctrl+Tab/Ctrl+Shift+Tab,
@@ -52,7 +57,13 @@ Current milestone: **0.1.0 "Fledgling" — first functional slice, verified and 
 - [x] Theme engine with JSON validation, user overrides, and runtime-derived
       accent colors (including a valid translucent `accentSoft`)
 - [x] Layout engine with validated region manifests and live switching
-- [x] Motion engine with global disable, speed multiplier, custom curves/springs
+- [x] Motion engine with a master switch, reduce-motion mode, a clamped speed
+      multiplier (0.5–2.0), independent per-category switches for tabs, panels,
+      menus and hover feedback, and custom curves/springs from theme data. All
+      switches alter runtime durations, not just stored settings; the settings
+      page includes a live preview.
+- [x] Custom accent colour selection through the platform colour dialog,
+      persisted through the existing `accentColor` setting.
 - [x] Component registry with an origin allow-list
 - [x] Four bundled themes and four bundled layouts
 - [x] All shell colors/radii/typography come from theme tokens in QML
@@ -63,10 +74,14 @@ Current milestone: **0.1.0 "Fledgling" — first functional slice, verified and 
 - [x] `tst_settings` — schema defaults, type/range/pattern validation,
       persistence and change signals
 - [x] `tst_customization` — bundled theme/layout loading, switching, derived
-      accent tokens, rejection of invalid user data
+      accent tokens, rejection of invalid user data, and motion category,
+      speed and reduce-motion behaviour
+- [x] `tst_search` — bundled provider loading, active-provider selection and
+      resolution, custom-engine add/persist/reload/remove, invalid-engine and
+      bundled-engine protection
 - [x] `tst_tabs` — tab lifecycle, reordering, closing rules, session round-trip
       with a fake engine
-- [x] All four suites pass under CTest (`QT_QPA_PLATFORM=offscreen`)
+- [x] All five suites pass under CTest (`QT_QPA_PLATFORM=offscreen`)
 
 ### Packaging and documentation
 - [x] Desktop entry, scalable icon, and hicolor PNG sizes installed by CMake

@@ -15,6 +15,11 @@ Item {
     visible: opacity > 0.001
     opacity: open ? 1.0 : 0.0
 
+    onOpenChanged: {
+        if (open)
+            page = Controller.settingsPage;
+    }
+
     Behavior on opacity {
         NumberAnimation { duration: Motion.durations.fast }
     }
@@ -327,6 +332,12 @@ Item {
                                 }
 
                                 TextButton {
+                                    text: "Custom…"
+                                    compact: true
+                                    onClicked: accentColorDialog.open()
+                                }
+
+                                TextButton {
                                     text: "Default"
                                     compact: true
                                     onClicked: Theme.setAccentColor("")
@@ -352,7 +363,7 @@ Item {
                                     delegate: Rectangle {
                                         required property var modelData
 
-                                        width: 164
+                                        width: 140
                                         height: 58
                                         radius: Theme.tokens.radiusMd
                                         color: LayoutManager.activeLayoutId === modelData.id
@@ -410,7 +421,7 @@ Item {
 
                             RowItem {
                                 title: "Interface animations"
-                                subtitle: "Transitions for tabs, panels and hover states."
+                                subtitle: "Master switch for every transition in the browser."
                                 Toggle {
                                     checked: Motion.enabled
                                     onToggled: Motion.setEnabled(checked)
@@ -428,37 +439,146 @@ Item {
 
                             RowItem {
                                 title: "Speed"
-                                subtitle: "Multiplier applied to all durations."
+                                subtitle: "Multiplier for every duration. Lower is slower; changes apply immediately."
                                 Row {
-                                    spacing: 4
-                                    Repeater {
-                                        model: [0.75, 1.0, 1.25, 1.5]
-                                        delegate: Rectangle {
-                                            required property real modelData
-                                            width: 48
-                                            height: 26
-                                            radius: Theme.tokens.radiusSm
-                                            color: Math.abs(Motion.speed - modelData) < 0.01
-                                                ? Theme.tokens.accentSoft : "transparent"
-                                            border.width: 1
-                                            border.color: Math.abs(Motion.speed - modelData) < 0.01
-                                                ? Theme.tokens.accent : Theme.tokens.border
+                                    spacing: 8
 
-                                            Text {
-                                                anchors.centerIn: parent
-                                                text: modelData + "×"
-                                                color: Math.abs(Motion.speed - modelData) < 0.01
-                                                    ? Theme.tokens.accent : Theme.tokens.textSecondary
-                                                font.family: Theme.tokens.fontFamily
-                                                font.pixelSize: Theme.tokens.fontSizeXs
-                                            }
+                                    Slider {
+                                        id: speedSlider
+                                        width: 150
+                                        from: 0.5
+                                        to: 2.0
+                                        stepSize: 0.05
+                                        value: Motion.speed
+                                        onMoved: Motion.setSpeed(value)
+                                    }
 
-                                            MouseArea {
-                                                anchors.fill: parent
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: Motion.setSpeed(modelData)
-                                            }
+                                    Text {
+                                        width: 42
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        text: Motion.speed.toFixed(2) + "×"
+                                        color: Theme.tokens.textSecondary
+                                        font.family: Theme.tokens.fontMono
+                                        font.pixelSize: Theme.tokens.fontSizeXs
+                                    }
+
+                                    TextButton {
+                                        text: "Reset"
+                                        compact: true
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        onClicked: Motion.setSpeed(1.0)
+                                    }
+                                }
+                            }
+
+                            RowItem {
+                                title: "Tab animations"
+                                subtitle: "Tab switches, the tab strip and switch controls."
+                                Toggle {
+                                    checked: Settings.setting("animateTabs")
+                                    onToggled: Settings.set("animateTabs", checked)
+                                }
+                            }
+
+                            RowItem {
+                                title: "Panel animations"
+                                subtitle: "Library, downloads, permission prompt and settings panels."
+                                Toggle {
+                                    checked: Settings.setting("animatePanels")
+                                    onToggled: Settings.set("animatePanels", checked)
+                                }
+                            }
+
+                            RowItem {
+                                title: "Menu animations"
+                                subtitle: "The application menu and page context menus."
+                                Toggle {
+                                    checked: Settings.setting("animateMenus")
+                                    onToggled: Settings.set("animateMenus", checked)
+                                }
+                            }
+
+                            RowItem {
+                                title: "Hover and focus"
+                                subtitle: "Color and opacity feedback when the pointer or keyboard moves."
+                                Toggle {
+                                    checked: Settings.setting("animateHover")
+                                    onToggled: Settings.set("animateHover", checked)
+                                }
+                            }
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 58
+                                radius: Theme.tokens.radiusMd
+                                color: Theme.tokens.surface
+                                border.width: 1
+                                border.color: Theme.tokens.border
+                                clip: true
+
+                                property bool forward: false
+
+                                Timer {
+                                    interval: 1100
+                                    repeat: true
+                                    running: root.open && root.page === 0
+                                    triggeredOnStart: true
+                                    onTriggered: parent.forward = !parent.forward
+                                }
+
+                                Text {
+                                    anchors.left: parent.left
+                                    anchors.leftMargin: 12
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: "PREVIEW"
+                                    color: Theme.tokens.textMuted
+                                    font.family: Theme.tokens.fontFamily
+                                    font.pixelSize: Theme.tokens.fontSizeXs
+                                    font.weight: Theme.tokens.fontWeightSemibold
+                                    font.letterSpacing: 0.9
+                                }
+
+                                Rectangle {
+                                    anchors.left: parent.left
+                                    anchors.leftMargin: 82
+                                    anchors.right: parent.right
+                                    anchors.rightMargin: 26
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    height: 2
+                                    radius: 1
+                                    color: Theme.tokens.divider
+                                }
+
+                                Rectangle {
+                                    width: 18
+                                    height: 18
+                                    radius: 9
+                                    y: (parent.height - height) / 2
+                                    x: parent.forward ? parent.width - width - 14 : 72
+                                    color: Theme.tokens.accent
+                                    border.width: 2
+                                    border.color: Theme.tokens.surface
+
+                                    Behavior on x {
+                                        NumberAnimation {
+                                            duration: Motion.durations.tab
+                                            easing.type: Easing.BezierSpline
+                                            easing.bezierCurve: Motion.curves.emphasized
                                         }
+                                    }
+                                }
+
+                                Rectangle {
+                                    width: 10
+                                    height: 10
+                                    radius: 5
+                                    x: parent.width - 22
+                                    y: (parent.height - height) / 2
+                                    color: Theme.tokens.accent
+                                    opacity: parent.forward ? 1.0 : 0.15
+
+                                    Behavior on opacity {
+                                        NumberAnimation { duration: Motion.durations.panel }
                                     }
                                 }
                             }
@@ -555,7 +675,7 @@ Item {
                                 Layout.topMargin: 6
                             }
 
-                            Flow {
+                            Column {
                                 Layout.fillWidth: true
                                 spacing: 8
 
@@ -565,33 +685,180 @@ Item {
                                     delegate: Rectangle {
                                         required property var modelData
 
-                                        width: providerLabel.implicitWidth + 26
-                                        height: 32
-                                        radius: Theme.tokens.radiusPill
+                                        width: parent.width
+                                        height: 56
+                                        radius: Theme.tokens.radiusMd
                                         color: Search.activeProviderId === modelData.id
-                                            ? Theme.tokens.accent : Theme.tokens.surface
-                                        border.width: 1
+                                            ? Theme.tokens.accentSoft : Theme.tokens.surface
+                                        border.width: Search.activeProviderId === modelData.id ? 1.5 : 1
                                         border.color: Search.activeProviderId === modelData.id
                                             ? Theme.tokens.accent : Theme.tokens.border
-
-                                        Text {
-                                            id: providerLabel
-                                            anchors.centerIn: parent
-                                            text: modelData.name
-                                            color: Search.activeProviderId === modelData.id
-                                                ? Theme.tokens.onAccent : Theme.tokens.textPrimary
-                                            font.family: Theme.tokens.fontFamily
-                                            font.pixelSize: Theme.tokens.fontSizeSm
-                                            font.weight: Theme.tokens.fontWeightMedium
-                                        }
 
                                         MouseArea {
                                             anchors.fill: parent
                                             cursorShape: Qt.PointingHandCursor
                                             onClicked: Search.setActiveProvider(modelData.id)
                                         }
+
+                                        RowLayout {
+                                            anchors.fill: parent
+                                            anchors.leftMargin: 12
+                                            anchors.rightMargin: 10
+                                            spacing: 10
+
+                                            Rectangle {
+                                                Layout.preferredWidth: 28
+                                                Layout.preferredHeight: 28
+                                                radius: 14
+                                                color: Search.activeProviderId === modelData.id
+                                                    ? Theme.tokens.accent : Theme.tokens.chromeElevated
+
+                                                Icon {
+                                                    anchors.centerIn: parent
+                                                    width: 14
+                                                    height: 14
+                                                    name: "search"
+                                                    color: Search.activeProviderId === modelData.id
+                                                        ? Theme.tokens.onAccent : Theme.tokens.textSecondary
+                                                }
+                                            }
+
+                                            Column {
+                                                Layout.fillWidth: true
+                                                spacing: 1
+
+                                                Text {
+                                                    width: parent.width
+                                                    text: modelData.name
+                                                    elide: Text.ElideRight
+                                                    color: Theme.tokens.textPrimary
+                                                    font.family: Theme.tokens.fontFamily
+                                                    font.pixelSize: Theme.tokens.fontSizeBase
+                                                    font.weight: Theme.tokens.fontWeightMedium
+                                                }
+
+                                                Text {
+                                                    width: parent.width
+                                                    text: modelData.description || modelData.url
+                                                    elide: Text.ElideRight
+                                                    color: Theme.tokens.textMuted
+                                                    font.family: Theme.tokens.fontFamily
+                                                    font.pixelSize: Theme.tokens.fontSizeXs
+                                                }
+                                            }
+
+                                            Text {
+                                                visible: Search.activeProviderId === modelData.id
+                                                text: "Active"
+                                                color: Theme.tokens.accent
+                                                font.family: Theme.tokens.fontFamily
+                                                font.pixelSize: Theme.tokens.fontSizeXs
+                                                font.weight: Theme.tokens.fontWeightSemibold
+                                            }
+
+                                            TextButton {
+                                                visible: !!modelData.custom
+                                                text: "Remove"
+                                                destructive: true
+                                                compact: true
+                                                onClicked: {
+                                                    if (Search.removeProvider(modelData.id))
+                                                        Controller.showToast("Search engine removed");
+                                                }
+                                            }
+                                        }
                                     }
                                 }
+                            }
+
+                            Text {
+                                text: "ADD A SEARCH ENGINE"
+                                color: Theme.tokens.textMuted
+                                font.family: Theme.tokens.fontFamily
+                                font.pixelSize: Theme.tokens.fontSizeXs
+                                font.weight: Theme.tokens.fontWeightSemibold
+                                font.letterSpacing: 0.9
+                                Layout.topMargin: 6
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                spacing: 8
+
+                                Rectangle {
+                                    Layout.preferredWidth: 160
+                                    Layout.preferredHeight: 32
+                                    radius: Theme.tokens.radiusMd
+                                    color: Theme.tokens.field
+                                    border.width: 1
+                                    border.color: engineNameField.activeFocus
+                                        ? Theme.tokens.accent : Theme.tokens.border
+
+                                    TextField {
+                                        id: engineNameField
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 10
+                                        anchors.rightMargin: 10
+                                        padding: 0
+                                        verticalAlignment: TextInput.AlignVCenter
+                                        placeholderText: "Name"
+                                        placeholderTextColor: Theme.tokens.textMuted
+                                        color: Theme.tokens.textPrimary
+                                        font.family: Theme.tokens.fontFamily
+                                        font.pixelSize: Theme.tokens.fontSizeSm
+                                        background: null
+                                    }
+                                }
+
+                                Rectangle {
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 32
+                                    radius: Theme.tokens.radiusMd
+                                    color: Theme.tokens.field
+                                    border.width: 1
+                                    border.color: engineUrlField.activeFocus
+                                        ? Theme.tokens.accent : Theme.tokens.border
+
+                                    TextField {
+                                        id: engineUrlField
+                                        anchors.fill: parent
+                                        anchors.leftMargin: 10
+                                        anchors.rightMargin: 10
+                                        padding: 0
+                                        verticalAlignment: TextInput.AlignVCenter
+                                        placeholderText: "https://example.com/search?q={query}"
+                                        placeholderTextColor: Theme.tokens.textMuted
+                                        color: Theme.tokens.textPrimary
+                                        font.family: Theme.tokens.fontFamily
+                                        font.pixelSize: Theme.tokens.fontSizeSm
+                                        background: null
+                                        onAccepted: addEngineButton.clicked()
+                                    }
+                                }
+
+                                TextButton {
+                                    id: addEngineButton
+                                    text: "Add"
+                                    primary: true
+                                    compact: true
+                                    onClicked: {
+                                        if (Search.addProvider(engineNameField.text,
+                                                               engineUrlField.text)) {
+                                            engineNameField.text = "";
+                                            engineUrlField.text = "";
+                                            Controller.showToast("Search engine added");
+                                        }
+                                    }
+                                }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: "Custom engines are stored in this profile only. Put {query} where the search text belongs; only http and https URLs are accepted."
+                                color: Theme.tokens.textMuted
+                                font.family: Theme.tokens.fontFamily
+                                font.pixelSize: Theme.tokens.fontSizeXs
+                                wrapMode: Text.WordWrap
                             }
 
                             Text {
@@ -1018,6 +1285,16 @@ Item {
         }
     }
 
+    ColorDialog {
+        id: accentColorDialog
+        title: "Accent color"
+        selectedColor: Theme.tokens.accent
+        onAccepted: {
+            if (Theme.setAccentColor(selectedColor.toString()))
+                Controller.showToast("Accent color updated");
+        }
+    }
+
     Dialog {
         id: profileDialog
         title: "New profile"
@@ -1129,41 +1406,44 @@ Item {
         default property alias control: controlSlot.data
 
         Layout.fillWidth: true
-        implicitHeight: Math.max(46, labels.implicitHeight + 12)
+        implicitHeight: Math.max(46, contentRow.implicitHeight + 12)
 
-        Column {
-            id: labels
+        RowLayout {
+            id: contentRow
             anchors.left: parent.left
-            anchors.right: controlSlot.left
-            anchors.rightMargin: 16
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 2
-
-            Text {
-                width: parent.width
-                text: rowItem.title
-                color: Theme.tokens.textPrimary
-                font.family: Theme.tokens.fontFamily
-                font.pixelSize: Theme.tokens.fontSizeBase
-                font.weight: Theme.tokens.fontWeightMedium
-            }
-
-            Text {
-                width: parent.width
-                text: rowItem.subtitle
-                color: Theme.tokens.textMuted
-                font.family: Theme.tokens.fontFamily
-                font.pixelSize: Theme.tokens.fontSizeXs
-                wrapMode: Text.WordWrap
-            }
-        }
-
-        Item {
-            id: controlSlot
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            width: childrenRect.width
-            height: childrenRect.height
+            spacing: 16
+
+            Column {
+                Layout.fillWidth: true
+                spacing: 2
+
+                Text {
+                    width: parent.width
+                    text: rowItem.title
+                    color: Theme.tokens.textPrimary
+                    font.family: Theme.tokens.fontFamily
+                    font.pixelSize: Theme.tokens.fontSizeBase
+                    font.weight: Theme.tokens.fontWeightMedium
+                }
+
+                Text {
+                    width: parent.width
+                    text: rowItem.subtitle
+                    color: Theme.tokens.textMuted
+                    font.family: Theme.tokens.fontFamily
+                    font.pixelSize: Theme.tokens.fontSizeXs
+                    wrapMode: Text.WordWrap
+                }
+            }
+
+            Item {
+                id: controlSlot
+                Layout.alignment: Qt.AlignVCenter
+                Layout.preferredWidth: Math.max(childrenRect.width, 1)
+                Layout.preferredHeight: Math.max(childrenRect.height, 1)
+            }
         }
 
         Rectangle {

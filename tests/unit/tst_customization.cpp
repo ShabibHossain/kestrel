@@ -1,4 +1,5 @@
 #include "core/storage/Database.h"
+#include "customization/animations/MotionManager.h"
 #include "customization/layouts/LayoutManager.h"
 #include "customization/themes/ThemeManager.h"
 #include "services/settings/SettingsService.h"
@@ -49,6 +50,7 @@ private slots:
     void switchesLayout();
     void rejectsLayoutWithDisallowedComponentPath();
     void rejectsUnknownLayout();
+    void motionCategoriesSpeedAndReducedMotion();
 };
 
 void TestCustomization::loadsBundledThemes()
@@ -253,6 +255,62 @@ void TestCustomization::rejectsUnknownLayout()
     QVERIFY(!layouts.setLayout(QStringLiteral("missing")));
     QCOMPARE(errors.count(), 1);
     QCOMPARE(layouts.activeLayoutId(), QStringLiteral("classic"));
+}
+
+void TestCustomization::motionCategoriesSpeedAndReducedMotion()
+{
+    QTemporaryDir userDir;
+    QTemporaryDir dataDir;
+    Database db;
+    QString error;
+    QVERIFY(db.open(dataDir.filePath(QStringLiteral("kestrel.db")), &error));
+    QVERIFY(db.migrate(&error));
+
+    SettingsService settings;
+    QVERIFY(settings.initialize(&db,
+                                QStringLiteral(KESTREL_TEST_DATA_DIR
+                                               "/schemas/settings.schema.json"),
+                                &error));
+
+    ThemeManager themes(&settings);
+    QVERIFY(themes.initialize(bundledThemes(), userDir.path(), &error));
+
+    MotionManager motion(&settings);
+    QVERIFY(motion.initialize(&themes, &error));
+    QVERIFY(motion.runAnimations());
+    QVERIFY(motion.durations().value(QStringLiteral("tab")).toInt() > 0);
+    QVERIFY(motion.durations().value(QStringLiteral("panel")).toInt() > 0);
+    QVERIFY(motion.durations().value(QStringLiteral("menu")).toInt() > 0);
+    QVERIFY(motion.durations().value(QStringLiteral("hover")).toInt() > 0);
+    QVERIFY(!motion.curves().value(QStringLiteral("emphasized")).toList().isEmpty());
+    QVERIFY(!motion.springs().value(QStringLiteral("tabs")).toMap().isEmpty());
+
+    // Categories are independent: turning tabs off leaves panels animating.
+    QVERIFY(settings.setValue(QStringLiteral("animateTabs"), false, &error));
+    QCOMPARE(motion.durations().value(QStringLiteral("tab")).toInt(), 0);
+    QVERIFY(motion.durations().value(QStringLiteral("panel")).toInt() > 0);
+    QVERIFY(!motion.tabAnimations());
+    QVERIFY(motion.panelAnimations());
+
+    QVERIFY(settings.setValue(QStringLiteral("animateTabs"), true, &error));
+    QVERIFY(settings.setValue(QStringLiteral("animationSpeed"), 2.0, &error));
+    // Aurora's slow duration is 300 ms; 2x speed halves it.
+    QCOMPARE(motion.durations().value(QStringLiteral("panel")).toInt(), 150);
+
+    QVERIFY(settings.setValue(QStringLiteral("reduceMotion"), true, &error));
+    QCOMPARE(motion.durations().value(QStringLiteral("panel")).toInt(), 0);
+    QCOMPARE(motion.durations().value(QStringLiteral("menu")).toInt(), 0);
+    QVERIFY(!motion.runAnimations());
+
+    QVERIFY(settings.setValue(QStringLiteral("reduceMotion"), false, &error));
+    QVERIFY(settings.setValue(QStringLiteral("animationsEnabled"), false, &error));
+    QCOMPARE(motion.durations().value(QStringLiteral("fast")).toInt(), 0);
+    QVERIFY(!motion.enabled());
+    QVERIFY(!motion.runAnimations());
+
+    QVERIFY(settings.setValue(QStringLiteral("animationsEnabled"), true, &error));
+    QVERIFY(motion.runAnimations());
+    QVERIFY(motion.durations().value(QStringLiteral("fast")).toInt() > 0);
 }
 
 QTEST_MAIN(TestCustomization)

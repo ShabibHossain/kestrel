@@ -94,7 +94,9 @@ bool Application::initialize(QQmlEngine *qmlEngine, QString *errorMessage)
     }
 
     if (!m_search.initialize(
-            QStringLiteral(":/data/defaults/search-providers.json"), &error)) {
+            QStringLiteral(":/data/defaults/search-providers.json"),
+            QDir(m_dataDir).filePath(QStringLiteral("search-providers.json")),
+            &error)) {
         setError(errorMessage, QStringLiteral("Search setup failed: %1").arg(error));
         return false;
     }

@@ -558,7 +558,17 @@ void BrowserController::closeMenu()
 
 void BrowserController::openSettings()
 {
+    openSettingsPage(0);
+}
+
+void BrowserController::openSettingsPage(int page)
+{
     closeTransientSurfaces();
+    const int bounded = qBound(0, page, 4);
+    if (m_settingsPage != bounded) {
+        m_settingsPage = bounded;
+        emit settingsPageChanged();
+    }
     m_settingsOpen = true;
     emit settingsOpenChanged();
 }

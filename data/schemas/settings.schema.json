@@ -33,6 +33,26 @@
       "minimum": 0.5,
       "maximum": 2.0
     },
+    "animateTabs": {
+      "type": "boolean",
+      "default": true,
+      "description": "Animate tab switching, tab strip moves and switch controls."
+    },
+    "animatePanels": {
+      "type": "boolean",
+      "default": true,
+      "description": "Animate the library, downloads, permission prompt and settings panels."
+    },
+    "animateMenus": {
+      "type": "boolean",
+      "default": true,
+      "description": "Animate the application menu and context menus."
+    },
+    "animateHover": {
+      "type": "boolean",
+      "default": true,
+      "description": "Animate hover, focus and pressed feedback on controls."
+    },
     "restoreSession": {
       "type": "boolean",
       "default": true

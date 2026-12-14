@@ -56,6 +56,7 @@ class BrowserController : public QObject
     Q_PROPERTY(bool libraryOpen READ libraryOpen NOTIFY libraryOpenChanged)
     Q_PROPERTY(bool menuOpen READ menuOpen NOTIFY menuOpenChanged)
     Q_PROPERTY(bool settingsOpen READ settingsOpen NOTIFY settingsOpenChanged)
+    Q_PROPERTY(int settingsPage READ settingsPage NOTIFY settingsPageChanged)
     Q_PROPERTY(bool downloadsOpen READ downloadsOpen NOTIFY downloadsOpenChanged)
     Q_PROPERTY(bool aboutOpen READ aboutOpen NOTIFY aboutOpenChanged)
     Q_PROPERTY(QVariantMap pendingPermission READ pendingPermission
@@ -95,6 +96,7 @@ public:
     bool libraryOpen() const { return m_libraryOpen; }
     bool menuOpen() const { return m_menuOpen; }
     bool settingsOpen() const { return m_settingsOpen; }
+    int settingsPage() const { return m_settingsPage; }
     bool downloadsOpen() const { return m_downloadsOpen; }
     bool aboutOpen() const { return m_aboutOpen; }
     QVariantMap pendingPermission() const { return m_pendingPermission; }
@@ -148,6 +150,7 @@ public slots:
     Q_INVOKABLE void openMenu();
     Q_INVOKABLE void closeMenu();
     Q_INVOKABLE void openSettings();
+    Q_INVOKABLE void openSettingsPage(int page);
     Q_INVOKABLE void closeSettings();
     Q_INVOKABLE void openDownloads();
     Q_INVOKABLE void closeDownloads();
@@ -190,6 +193,7 @@ signals:
     void libraryOpenChanged();
     void menuOpenChanged();
     void settingsOpenChanged();
+    void settingsPageChanged();
     void downloadsOpenChanged();
     void aboutOpenChanged();
     void pendingPermissionChanged();
@@ -232,6 +236,7 @@ private:
     bool m_libraryOpen = false;
     bool m_menuOpen = false;
     bool m_settingsOpen = false;
+    int m_settingsPage = 0;
     bool m_downloadsOpen = false;
     bool m_aboutOpen = false;
     bool m_fullScreen = false;

@@ -195,6 +195,50 @@ Item {
         }
 
         Rectangle {
+            id: providerChip
+            visible: !root.compact
+            Layout.preferredWidth: providerChipLabel.implicitWidth + 30
+            Layout.preferredHeight: 22
+            Layout.alignment: Qt.AlignVCenter
+            radius: 11
+            color: providerArea.containsMouse ? Theme.tokens.tabHover
+                                              : Theme.tokens.accentSoft
+            border.width: 1
+            border.color: providerPopup.visible ? Theme.tokens.accent : "transparent"
+
+            Row {
+                anchors.centerIn: parent
+                spacing: 4
+
+                Text {
+                    id: providerChipLabel
+                    text: Search.activeProviderName
+                    color: Theme.tokens.accent
+                    font.family: Theme.tokens.fontFamily
+                    font.pixelSize: Theme.tokens.fontSizeXs
+                    font.weight: Theme.tokens.fontWeightSemibold
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+
+                Icon {
+                    width: 10
+                    height: 10
+                    name: "chevron-down"
+                    color: Theme.tokens.accent
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+
+            MouseArea {
+                id: providerArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: providerPopup.visible ? providerPopup.close() : providerPopup.open()
+            }
+        }
+
+        Rectangle {
             visible: Controller.zoomPercent !== 100
             Layout.preferredWidth: zoomLabel.implicitWidth + 12
             Layout.preferredHeight: 20
@@ -317,6 +361,142 @@ Item {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: root.activateSuggestion(index)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Popup {
+        id: providerPopup
+        parent: root
+        y: root.height + 6
+        x: Math.max(0, root.width - width)
+        width: 224
+        height: providerColumn.height + 12
+        padding: 0
+        focus: false
+        modal: false
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+        background: Rectangle {
+            color: Theme.tokens.surfaceRaised
+            radius: Theme.tokens.radiusLg
+            border.width: 1
+            border.color: Theme.tokens.border
+        }
+
+        contentItem: Item {
+            Column {
+                id: providerColumn
+                width: parent.width - 12
+                x: 6
+                y: 6
+
+                Repeater {
+                    model: Search.providers
+
+                    delegate: Rectangle {
+                        required property var modelData
+
+                        width: parent.width
+                        height: 34
+                        radius: Theme.tokens.radiusSm
+                        color: chipRowArea.containsMouse ? Theme.tokens.tabHover : "transparent"
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 9
+                            anchors.rightMargin: 9
+                            spacing: 8
+
+                            Rectangle {
+                                width: 6
+                                height: 6
+                                radius: 3
+                                color: Theme.tokens.accent
+                                visible: Search.activeProviderId === modelData.id
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: modelData.name
+                                elide: Text.ElideRight
+                                color: Theme.tokens.textPrimary
+                                font.family: Theme.tokens.fontFamily
+                                font.pixelSize: Theme.tokens.fontSizeSm
+                                font.weight: Search.activeProviderId === modelData.id
+                                    ? Theme.tokens.fontWeightSemibold
+                                    : Theme.tokens.fontWeightRegular
+                            }
+
+                            Text {
+                                visible: !!modelData.custom
+                                text: "Custom"
+                                color: Theme.tokens.textMuted
+                                font.family: Theme.tokens.fontFamily
+                                font.pixelSize: Theme.tokens.fontSizeXs
+                            }
+                        }
+
+                        MouseArea {
+                            id: chipRowArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                Search.setActiveProvider(modelData.id);
+                                providerPopup.close();
+                                field.forceActiveFocus();
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    width: parent.width - 10
+                    x: 5
+                    height: 1
+                    color: Theme.tokens.divider
+                }
+
+                Rectangle {
+                    width: parent.width
+                    height: 36
+                    radius: Theme.tokens.radiusSm
+                    color: manageArea.containsMouse ? Theme.tokens.tabHover : "transparent"
+
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 9
+                        anchors.rightMargin: 9
+                        spacing: 8
+
+                        Icon {
+                            width: 13
+                            height: 13
+                            name: "settings"
+                            color: Theme.tokens.textMuted
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            text: "Manage search engines…"
+                            color: Theme.tokens.textPrimary
+                            font.family: Theme.tokens.fontFamily
+                            font.pixelSize: Theme.tokens.fontSizeSm
+                        }
+                    }
+
+                    MouseArea {
+                        id: manageArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            providerPopup.close();
+                            Controller.openSettingsPage(1);
                         }
                     }
                 }

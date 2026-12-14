@@ -26,8 +26,13 @@ that the browser's visual identity is never hardcoded into a widget.
 - Theme, layout, animation, and component engines with live switching and
   persistence
 - Bundled Aurora (light), Midnight (dark), Beige (retro), and Slate (flat) themes
+- Switchable search engines (DuckDuckGo, Startpage, Wikipedia, Google, Bing)
+  plus per-profile custom engines, with an address-bar provider picker
+- Motion controls for the whole interface: master switch, reduce motion, speed
+  multiplier, and independent toggles for tabs, panels, menus, and hover states
 - A versioned internal `Kestrel` QML API for the shell
-- Qt Test unit tests for address resolution, settings, themes/layouts, and tabs
+- Qt Test unit tests for address resolution, settings, themes/layouts, motion,
+  search providers, and tabs
 
 ## Build
 
@@ -89,9 +94,10 @@ ctest --test-dir build --output-on-failure
 ```
 
 The current suites cover address classification, settings validation and
-persistence, theme/layout loading and switching, and tab lifecycle with a fake
-engine. A real WebEngine integration test is planned but not included yet;
-browser rendering is verified manually under Xvfb.
+persistence, theme/layout loading and switching, motion categories and speed,
+bundled and custom search providers, and tab lifecycle with a fake engine. A
+real WebEngine integration test is planned but not included yet; browser
+rendering is verified manually under Xvfb.
 
 ## Documentation
 

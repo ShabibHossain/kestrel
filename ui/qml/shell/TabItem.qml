@@ -117,7 +117,7 @@ Item {
                                           : Theme.tokens.chrome
 
                 SequentialAnimation on opacity {
-                    running: model.loading && Motion.enabled
+                    running: model.loading && Motion.runAnimations
                     loops: Animation.Infinite
                     NumberAnimation { to: 0.25; duration: 600; easing.type: Easing.InOutQuad }
                     NumberAnimation { to: 1.0; duration: 600; easing.type: Easing.InOutQuad }

@@ -16,7 +16,11 @@ MotionManager::MotionManager(SettingsService *settings, QObject *parent)
                 [this](const QString &key, const QVariant &) {
                     if (key == QStringLiteral("animationsEnabled")
                         || key == QStringLiteral("animationSpeed")
-                        || key == QStringLiteral("reduceMotion")) {
+                        || key == QStringLiteral("reduceMotion")
+                        || key == QStringLiteral("animateTabs")
+                        || key == QStringLiteral("animatePanels")
+                        || key == QStringLiteral("animateMenus")
+                        || key == QStringLiteral("animateHover")) {
                         rebuild();
                     }
                 });
@@ -35,6 +39,14 @@ bool MotionManager::initialize(ThemeManager *themeManager, QString *errorMessage
             this, &MotionManager::rebuild);
     rebuild();
     return true;
+}
+
+bool MotionManager::settingBool(const QString &key, bool fallback) const
+{
+    if (!m_settings)
+        return fallback;
+    const QVariant value = m_settings->value(key);
+    return value.isValid() ? value.toBool() : fallback;
 }
 
 void MotionManager::rebuild()
@@ -57,21 +69,25 @@ void MotionManager::rebuild()
     }
 
     const QVariantMap tokens = m_themeManager->tokens();
-    m_enabled = m_settings
-        ? m_settings->value(QStringLiteral("animationsEnabled")).toBool()
-        : true;
-    m_reduceMotion = m_settings
-        ? m_settings->value(QStringLiteral("reduceMotion")).toBool()
-        : false;
-    m_speed = m_settings
-        ? qBound(0.5, m_settings->value(QStringLiteral("animationSpeed")).toDouble(), 2.0)
-        : 1.0;
+    m_enabled = settingBool(QStringLiteral("animationsEnabled"), true);
+    m_reduceMotion = settingBool(QStringLiteral("reduceMotion"), false);
+    m_tabs = settingBool(QStringLiteral("animateTabs"), true);
+    m_panels = settingBool(QStringLiteral("animatePanels"), true);
+    m_menus = settingBool(QStringLiteral("animateMenus"), true);
+    m_hover = settingBool(QStringLiteral("animateHover"), true);
+
+    const QVariant speedValue = m_settings
+        ? m_settings->value(QStringLiteral("animationSpeed")) : QVariant();
+    m_speed = speedValue.isValid()
+        ? qBound(0.5, speedValue.toDouble(), 2.0) : 1.0;
 
     const bool animate = m_enabled && !m_reduceMotion;
-    auto scaled = [animate, this](const QString &token, double multiplier = 1.0) {
-        if (!animate)
+    auto scaled = [animate, this, &tokens](const QString &token,
+                                           double multiplier = 1.0,
+                                           bool categoryEnabled = true) {
+        if (!animate || !categoryEnabled)
             return 0;
-        const double base = m_themeManager->tokens().value(token).toDouble();
+        const double base = tokens.value(token).toDouble();
         return qMax(0, qRound((base * multiplier) / m_speed));
     };
 
@@ -80,10 +96,14 @@ void MotionManager::rebuild()
         {QStringLiteral("fast"), scaled(QStringLiteral("motionDurationFast"))},
         {QStringLiteral("normal"), scaled(QStringLiteral("motionDurationNormal"))},
         {QStringLiteral("slow"), scaled(QStringLiteral("motionDurationSlow"))},
-        {QStringLiteral("hover"), scaled(QStringLiteral("motionDurationFast"), 0.9)},
-        {QStringLiteral("tab"), scaled(QStringLiteral("motionDurationNormal"), 0.9)},
-        {QStringLiteral("panel"), scaled(QStringLiteral("motionDurationSlow"))},
-        {QStringLiteral("menu"), scaled(QStringLiteral("motionDurationFast"), 1.15)},
+        {QStringLiteral("hover"),
+         scaled(QStringLiteral("motionDurationFast"), 0.9, m_hover)},
+        {QStringLiteral("tab"),
+         scaled(QStringLiteral("motionDurationNormal"), 0.9, m_tabs)},
+        {QStringLiteral("panel"),
+         scaled(QStringLiteral("motionDurationSlow"), 1.0, m_panels)},
+        {QStringLiteral("menu"),
+         scaled(QStringLiteral("motionDurationFast"), 1.15, m_menus)},
     };
 
     m_curves = {
@@ -100,11 +120,6 @@ void MotionManager::rebuild()
         {QStringLiteral("panel"),
          tokens.value(QStringLiteral("motionSpringPanel"))},
     };
-
-    if (!animate) {
-        // Keep spring data available for components that read it, but the
-        // enabled=false state tells them not to run.
-    }
 
     emit motionChanged();
 }

@@ -10,6 +10,11 @@ Item {
     implicitWidth: 42
     implicitHeight: 24
 
+    // A plain Item does not take its implicit size when placed in a Row or a
+    // bare Item; layouts and RowItem controls need real geometry.
+    width: implicitWidth
+    height: implicitHeight
+
     Rectangle {
         id: track
         anchors.verticalCenter: parent.verticalCenter

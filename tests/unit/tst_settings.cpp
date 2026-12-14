@@ -47,10 +47,14 @@ void TestSettings::defaultsMatchSchema()
              QStringLiteral("duckduckgo"));
     QCOMPARE(settings.value(QStringLiteral("animationsEnabled")).toBool(), true);
     QCOMPARE(settings.value(QStringLiteral("reduceMotion")).toBool(), false);
+    QCOMPARE(settings.value(QStringLiteral("animateTabs")).toBool(), true);
+    QCOMPARE(settings.value(QStringLiteral("animatePanels")).toBool(), true);
+    QCOMPARE(settings.value(QStringLiteral("animateMenus")).toBool(), true);
+    QCOMPARE(settings.value(QStringLiteral("animateHover")).toBool(), true);
     QCOMPARE(settings.value(QStringLiteral("restoreSession")).toBool(), true);
     QVERIFY(settings.contains(QStringLiteral("homepage")));
     QVERIFY(!settings.contains(QStringLiteral("nonexistent")));
-    QCOMPARE(settings.schemaKeys().size(), 11);
+    QCOMPARE(settings.schemaKeys().size(), 15);
 }
 
 void TestSettings::rejectsUnknownAndMistypedValues()
