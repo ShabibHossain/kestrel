@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "vertical",
+  "name": "Vertical",
+  "author": "Kestrel",
+  "description": "A left tab rail for wide screens and many tabs.",
+  "regions": {
+    "tabStrip": { "position": "left", "visible": true, "height": 42, "width": 244 },
+    "toolbar": { "visible": true, "height": 52 },
+    "library": { "width": 340 }
+  },
+  "tabs": {
+    "style": "floating",
+    "minWidth": 196,
+    "maxWidth": 228,
+    "showFavicons": true,
+    "showCloseButton": true
+  },
+  "addressBar": { "style": "pill", "showSecurityIcon": true },
+  "window": { "customFrame": true },
+  "components": {
+    "tabStrip": "qrc:/ui/qml/shell/TabStrip.qml"
+  }
+}

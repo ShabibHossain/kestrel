@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "classic",
+  "name": "Classic",
+  "author": "Kestrel",
+  "description": "A compact, squared tab strip with a traditional toolbar.",
+  "regions": {
+    "tabStrip": { "position": "top", "visible": true, "height": 30, "width": 220 },
+    "toolbar": { "visible": true, "height": 48 },
+    "library": { "width": 330 }
+  },
+  "tabs": {
+    "style": "squared",
+    "minWidth": 110,
+    "maxWidth": 190,
+    "showFavicons": true,
+    "showCloseButton": true
+  },
+  "addressBar": { "style": "rounded", "showSecurityIcon": true },
+  "window": { "customFrame": true },
+  "components": {}
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "standard",
+  "name": "Standard",
+  "author": "Kestrel",
+  "description": "Horizontal tabs above a floating address bar.",
+  "regions": {
+    "tabStrip": { "position": "top", "visible": true, "height": 42, "width": 232 },
+    "toolbar": { "visible": true, "height": 52 },
+    "library": { "width": 336 }
+  },
+  "tabs": {
+    "style": "rounded",
+    "minWidth": 120,
+    "maxWidth": 220,
+    "showFavicons": true,
+    "showCloseButton": true
+  },
+  "addressBar": { "style": "pill", "showSecurityIcon": true },
+  "window": { "customFrame": true },
+  "components": {
+    "tabStrip": "qrc:/ui/qml/shell/TabStrip.qml",
+    "toolbar": "qrc:/ui/qml/shell/Toolbar.qml",
+    "addressBar": "qrc:/ui/qml/shell/AddressBar.qml",
+    "startPage": "qrc:/ui/qml/pages/StartPage.qml"
+  }
+}

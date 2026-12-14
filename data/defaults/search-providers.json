@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "id": "duckduckgo",
+      "name": "DuckDuckGo",
+      "url": "https://duckduckgo.com/?q={query}",
+      "description": "Privacy-focused search."
+    },
+    {
+      "id": "startpage",
+      "name": "Startpage",
+      "url": "https://www.startpage.com/sp/search?query={query}",
+      "description": "Google results through a privacy proxy."
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/w/index.php?search={query}",
+      "description": "Search the free encyclopedia."
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "url": "https://www.google.com/search?q={query}",
+      "description": "Google web search."
+    },
+    {
+      "id": "bing",
+      "name": "Bing",
+      "url": "https://www.bing.com/search?q={query}",
+      "description": "Microsoft Bing search."
+    }
+  ]
+}

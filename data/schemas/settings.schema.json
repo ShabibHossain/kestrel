@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "$comment": "Authoritative settings contract for Kestrel 0.1. Unknown keys are rejected.",
+  "properties": {
+    "theme": {
+      "type": "string",
+      "default": "aurora-light",
+      "description": "Active theme id."
+    },
+    "layout": {
+      "type": "string",
+      "default": "standard",
+      "description": "Active layout id."
+    },
+    "searchProvider": {
+      "type": "string",
+      "default": "duckduckgo",
+      "description": "Active search provider id."
+    },
+    "animationsEnabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Global animation switch."
+    },
+    "reduceMotion": {
+      "type": "boolean",
+      "default": false,
+      "description": "Prefer reduced motion; forces durations to zero."
+    },
+    "animationSpeed": {
+      "type": "number",
+      "default": 1.0,
+      "minimum": 0.5,
+      "maximum": 2.0
+    },
+    "restoreSession": {
+      "type": "boolean",
+      "default": true
+    },
+    "homepage": {
+      "type": "string",
+      "default": "",
+      "description": "Optional override for the start page navigation target."
+    },
+    "downloadDirectory": {
+      "type": "string",
+      "default": "",
+      "description": "Empty means the platform Downloads directory."
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$",
+      "description": "Optional user accent override, #RRGGBB."
+    },
+    "newTabFocusAddressBar": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

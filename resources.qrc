@@ -1,0 +1,51 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <!-- Application shell -->
+        <file>ui/qml/Main.qml</file>
+        <file>ui/qml/StartupError.qml</file>
+        <file>ui/qml/widgets/Icon.qml</file>
+        <file>ui/qml/widgets/IconButton.qml</file>
+        <file>ui/qml/widgets/Logo.qml</file>
+        <file>ui/qml/widgets/TextButton.qml</file>
+        <file>ui/qml/widgets/Toggle.qml</file>
+        <file>ui/qml/shell/AddressBar.qml</file>
+        <file>ui/qml/shell/EngineViewHost.qml</file>
+        <file>ui/qml/shell/TabItem.qml</file>
+        <file>ui/qml/shell/TabStrip.qml</file>
+        <file>ui/qml/shell/Toolbar.qml</file>
+        <file>ui/qml/shell/WindowControls.qml</file>
+        <file>ui/qml/shell/WindowResizer.qml</file>
+        <file>ui/qml/pages/StartPage.qml</file>
+        <file>ui/qml/panels/AppMenu.qml</file>
+        <file>ui/qml/panels/DownloadsPanel.qml</file>
+        <file>ui/qml/panels/LibraryPanel.qml</file>
+        <file>ui/qml/dialogs/AboutDialog.qml</file>
+        <file>ui/qml/dialogs/ContextMenu.qml</file>
+        <file>ui/qml/dialogs/PermissionPrompt.qml</file>
+        <file>ui/qml/dialogs/SettingsDialog.qml</file>
+
+        <!-- Engine QML bridges -->
+        <file>engines/chromium/qml/ChromiumProfile.qml</file>
+        <file>engines/chromium/qml/ChromiumView.qml</file>
+
+        <!-- Defaults and schema -->
+        <file>data/schemas/settings.schema.json</file>
+        <file>data/defaults/search-providers.json</file>
+        <file>data/defaults/themes/aurora-light.json</file>
+        <file>data/defaults/themes/beige.json</file>
+        <file>data/defaults/themes/midnight.json</file>
+        <file>data/defaults/themes/slate.json</file>
+        <file>data/defaults/layouts/classic.json</file>
+        <file>data/defaults/layouts/compact.json</file>
+        <file>data/defaults/layouts/standard.json</file>
+        <file>data/defaults/layouts/vertical.json</file>
+
+        <!-- Bundled typeface -->
+        <file alias="fonts/Inter-Regular.ttf">assets/fonts/Inter-Regular.ttf</file>
+        <file alias="fonts/Inter-Medium.ttf">assets/fonts/Inter-Medium.ttf</file>
+        <file alias="fonts/Inter-SemiBold.ttf">assets/fonts/Inter-SemiBold.ttf</file>
+        <file alias="fonts/Inter-Bold.ttf">assets/fonts/Inter-Bold.ttf</file>
+        <file alias="fonts/LICENSE.txt">assets/fonts/LICENSE.txt</file>
+    </qresource>
+</RCC>

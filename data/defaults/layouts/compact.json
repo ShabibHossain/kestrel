@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "compact",
+  "name": "Compact",
+  "author": "Kestrel",
+  "description": "Shorter chrome and tighter tabs for small displays.",
+  "regions": {
+    "tabStrip": { "position": "top", "visible": true, "height": 34, "width": 220 },
+    "toolbar": { "visible": true, "height": 42 },
+    "library": { "width": 300 }
+  },
+  "tabs": {
+    "style": "squared",
+    "minWidth": 100,
+    "maxWidth": 172,
+    "showFavicons": true,
+    "showCloseButton": true
+  },
+  "addressBar": { "style": "squared", "showSecurityIcon": true },
+  "window": { "customFrame": true },
+  "components": {}
+}

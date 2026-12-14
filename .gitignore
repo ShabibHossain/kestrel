@@ -1,0 +1,20 @@
+# Build output
+build/
+build-*/
+.cache/
+compile_commands.json
+
+# Local tooling
+.tools/
+.idea/
+.vscode/
+
+# Runtime data produced by developer runs
+run-data/
+*.log
+
+# Qt / CMake noise
+CMakeFiles/
+CMakeCache.txt
+*.user
+*.autosave
